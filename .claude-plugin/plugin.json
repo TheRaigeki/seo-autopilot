@@ -1,0 +1,10 @@
+{
+  "name": "seo-autopilot",
+  "version": "1.0.0",
+  "description": "Does the SEO, GEO and PageSpeed work on your website, then guides you through the steps only you can do.",
+  "author": { "name": "TheRaigeki", "url": "https://github.com/TheRaigeki" },
+  "license": "MIT",
+  "homepage": "https://github.com/TheRaigeki/seo-autopilot",
+  "repository": "https://github.com/TheRaigeki/seo-autopilot",
+  "keywords": ["seo", "geo", "pagespeed", "lighthouse", "core-web-vitals", "search-console", "structured-data", "ai-search"]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "seo-autopilot",
+  "owner": { "name": "TheRaigeki", "url": "https://github.com/TheRaigeki" },
+  "metadata": { "description": "SEO, GEO and PageSpeed done on your website, not just reported." },
+  "plugins": [
+    {
+      "name": "seo-autopilot",
+      "source": "./",
+      "description": "Does the SEO, GEO and PageSpeed work on your website, then guides you through the steps only you can do.",
+      "category": "marketing"
+    }
+  ]
+}

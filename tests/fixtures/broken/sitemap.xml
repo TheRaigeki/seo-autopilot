@@ -1,0 +1,1 @@
+<urlset><url><loc>https://acme.test/</loc><lastmod>2026-01-01</lastmod><priority>1</priority></url><url><loc>https://acme.test/secret/</loc><lastmod>2026-01-01</lastmod></url><url><loc>https://acme.test/orphan/</loc><lastmod>2026-01-01</lastmod></url><url><loc>https://acme.test/zzz/</loc><lastmod>2026-01-01</lastmod></url><url><loc>https://other.test/</loc></url></urlset>

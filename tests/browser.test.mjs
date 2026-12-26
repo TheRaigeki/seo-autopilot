@@ -5,6 +5,8 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { fixture, run, serve } from './helpers.mjs';
 
+const example = new URL('../skills/seo-autopilot/assets/report-pdf.example.json', import.meta.url);
+
 // One after the other: both start Chrome, and the first use installs Lighthouse.
 test('real browser', async (t) => {
   await t.test('Lighthouse scores a build folder in all categories', async () => {
@@ -14,6 +16,21 @@ test('real browser', async (t) => {
     assert.deepEqual(Object.keys(result.scores), ['performance', 'accessibility', 'best-practices', 'seo']);
     assert.ok(result.problems.some((p) => p.id === 'meta-description'));
     assert.ok(result.problems.some((p) => p.id === 'image-alt' && p.where.length));
+  });
+
+  await t.test('PDF report: all measures, client data and no script from the content', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'report-'));
+    const data = JSON.parse(await readFile(example, 'utf8'));
+    data.measures[0].title = '<script>document.title="x"</script> & **bold** `code`';
+    await writeFile(join(dir, 'report.json'), JSON.stringify(data));
+    const { code, err } = await run('report-pdf', [join(dir, 'report.json'), '--out', join(dir, 'new', 'report.pdf'), '--html', join(dir, 'report.html')]);
+    assert.equal(code, 0, err);
+    const pdf = await readFile(join(dir, 'new', 'report.pdf'));
+    assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
+    const html = await readFile(join(dir, 'report.html'), 'utf8');
+    assert.doesNotMatch(html, /<script/);
+    assert.match(html, /&#60;script&#62;.*<strong>bold<\/strong> <code>code<\/code>/);
+    assert.equal(html.match(/<article class="measure"/g).length, data.measures.length);
   });
 
   await t.test('visual guard: same site is the same, a changed one is not', async () => {
@@ -47,6 +64,20 @@ test('real browser', async (t) => {
     assert.match(out, /same {5}\/ mobile\n/);
     assert.match(out, /CHANGED {2}\/ mobile \(total\)[\s\S]*text gone: ".*Total 30"[\s\S]*text new: ".*Total 297"/);
   });
+});
+
+test('PDF report: refuses incomplete or impossible content', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'report-bad-'));
+  const data = JSON.parse(await readFile(example, 'utf8'));
+  data.measures[1].no = 1;
+  data.measures[1].priority = 'urgent';
+  data.pagespeed.rows[0].scores = [101, 90, 90, 90];
+  data.next = ['TODO'];
+  delete data.date;
+  await writeFile(join(dir, 'report.json'), JSON.stringify(data));
+  const { code, err } = await run('report-pdf', [join(dir, 'report.json'), '--out', join(dir, 'report.pdf')]);
+  assert.equal(code, 2);
+  for (const part of [/date must be text/, /measures\[1\]\.no/, /measures\[1\]\.priority/, /rows\[0\]\.scores/, /unfinished text: TODO/]) assert.match(err, part);
 });
 
 test('PageSpeed Insights: reads scores and real-user data, explains a used-up quota', async () => {

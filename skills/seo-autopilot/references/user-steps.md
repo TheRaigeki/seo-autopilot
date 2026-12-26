@@ -8,7 +8,8 @@ Pick what applies, put it in this order, fill in every value, and give one step 
 | A. Google Search Console | everyone | `dig +short TXT example.com`, or `curl` for the meta tag |
 | A2. Search Console access for the agent (optional) | regular checks, many pages | `search-console.mjs sites` |
 | B. Bing Webmaster Tools | everyone | `curl` for the meta tag, or `dig` for the DNS record |
-| C. Business profile | local businesses (first step once the site is live), shops | compare name, address and phone with the site |
+| C. Business profile | only businesses that meet customers in person (first step once the site is live) | compare name, address and phone with the site |
+| C2. Merchant Center | online shops | the feed, and the status the user reports |
 | D. Tests with real accounts and devices | everyone with a signup, purchase or download | the user's report |
 | E. Directories and mentions | everyone, from week one | open the published entry |
 | F. IndexNow | shops, publishers, sites that change often | HTTP status of the submission |
@@ -56,8 +57,20 @@ Other products draw on Bing's index, Microsoft Copilot among them.
 
 ## C. Business profiles
 
-- **Local businesses:** Google Business Profile, Bing Places, Apple Business. The business must meet the platform's rules, usually real customer contact at a location or in a service area. Prepare everything to paste: name exactly as on the sign, category, description, services, opening hours, link, photo list. If a name must stay private, recommend a business account, and say what verification may show (the video must not contain documents or nameplates).
-- **Shops:** Google Merchant Center and Microsoft Merchant Center with a correct product feed. You build and validate the feed.
+Decide first whether one is allowed. For Google, the question is not whether it is a company but whether it **meets customers in person** during its stated hours, at its own place or at theirs.
+
+| Case | Business profile |
+|---|---|
+| Restaurant, practice, salon, shop with a counter | Yes, with address |
+| Trade, cleaning, agency or consultant that visits customers | Yes, as a service-area business with the address hidden |
+| SaaS, app, online shop, agency that works only by phone or video | No: online-only businesses are excluded |
+| Personal site, portfolio, blog, open source, artist, brand | No |
+| Rented mailing address or virtual office without own operation | No |
+
+Not allowed: do not recommend it, give no instructions, and do not call it a gap. Say in one sentence why, if the user asks. Unclear: ask, do not guess. The rules of Bing Places and Apple differ in detail, so look them up; without personal contact, do not recommend them either.
+
+- **Allowed:** Google Business Profile, Bing Places, Apple Business. Prepare everything to paste: name exactly as on the sign, category, description, services, opening hours, link, photo list. If a name must stay private, recommend a business account, and say what verification may show (the video must not contain documents or nameplates).
+- **C2, online shops:** Google Merchant Center and Microsoft Merchant Center with a correct product feed. You build and validate the feed.
 - **Everyone else:** one or two official profiles that are really maintained. Add their links to `sameAs` once they exist.
 
 ## D. Tests with real accounts and devices

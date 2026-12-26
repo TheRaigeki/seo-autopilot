@@ -12,7 +12,7 @@ Search the name alone, the name with the industry and country, and the domain in
 
 ## 2. Go through the places
 
-The first three rows are required for every site, because a wrong or missing entry there costs most. Search each of them and report each, also when nothing turns up. The rest depends on the site type; the table in `mentions.md` names more.
+The first three rows are required for every site, because a wrong or missing entry there costs most. Search each of them and report each, also when nothing turns up. One exception: a business that never meets customers in person may not have a business profile (`user-steps.md`, C). Then write "not applicable" with the reason, search nothing, and list it neither as a gap nor as a measure, even if competitors have one. The rest depends on the site type; the table in `mentions.md` names more.
 
 | Place | What to find out |
 |---|---|
@@ -27,7 +27,7 @@ The first three rows are required for every site, because a wrong or missing ent
 
 Record each as one of three states, with the address or the search used:
 
-- **Found:** link, and whether the facts are right.
+- **Found:** direct link to the entry itself, not to a sign-up page or search result, and whether the facts are right.
 - **Not found:** name the search. It means "not found by this search", never "does not exist".
 - **Not checkable:** login, blocked page or no access. Do not work around it, ask the user instead.
 

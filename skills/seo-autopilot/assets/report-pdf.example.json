@@ -1,0 +1,39 @@
+{
+  "lang": "en",
+  "site": "example.com",
+  "date": "26 December 2026",
+  "client": "Example Bakery",
+  "from": { "name": "Example Agency", "color": "#1f5c4d", "contact": ["hello@agency.example", "agency.example"] },
+  "summary": [
+    "The site is quick on a computer and its texts are honest. On a phone, the main picture takes too long to appear.",
+    "What holds it back most: the order page is hidden from search engines, and three products share one title."
+  ],
+  "top": [
+    { "title": "Let Google see the order page", "why": "It carries a setting that keeps it out of search, although customers look for exactly this." },
+    { "title": "Give every product its own title", "why": "Search engines cannot tell the three pages apart." }
+  ],
+  "strengths": ["All texts can be read without JavaScript, by search engines and AI assistants alike.", "Prices and opening hours are the same everywhere."],
+  "pagespeed": {
+    "rows": [
+      { "page": "Home", "device": "mobile", "scores": [62, 91, 100, 85] },
+      { "page": "Home", "device": "desktop", "scores": [94, 91, 100, 85] }
+    ],
+    "note": "The main picture is five times larger than it is shown. That explains most of the gap on phones."
+  },
+  "sections": [
+    { "title": "Found by search engines", "text": ["12 pages were checked. **1 page** is hidden by mistake."], "points": ["The list of pages for search engines is complete.", "Two links lead to pages that no longer exist."] },
+    { "title": "Visibility in AI assistants", "text": ["The crawlers of ChatGPT, Claude, Perplexity and Google are allowed in. Whether the assistants name the bakery today was not measured."] },
+    { "title": "The brand outside its site", "table": { "head": ["Place", "Example Bakery", "Competitors"], "rows": [["Google Business Profile", "Found, old opening hours", "Both present"], ["Regional food guide", "Not found", "[One of two](https://example.com/)"]] } }
+  ],
+  "measures": [
+    { "no": 1, "priority": "critical", "title": "Let Google see the order page", "finding": "The page /order/ carries noindex.", "action": "Remove the setting and request indexing.", "benefit": "The page can appear in search at all.", "effort": "Under 1 hour", "who": "Agency" },
+    { "no": 2, "priority": "high", "title": "One title per product", "finding": "3 pages share the title \"Bread\".", "action": "Write a title that names the product and the town.", "benefit": "Each page can be found for its own product.", "effort": "2 hours", "who": "Agency, approval by client" }
+  ],
+  "roadmap": [
+    { "title": "Remove obstacles", "when": "Week 1", "items": ["Measures 1 and 2"] },
+    { "title": "Review", "when": "2 to 4 weeks after publishing", "items": ["What is indexed, and what people search for"] }
+  ],
+  "next": ["Choose the measures.", "Name someone who can approve texts."],
+  "method": ["Automated check of 12 pages on 26 December 2026.", "Google Lighthouse, median of 3 runs."],
+  "limits": ["Rankings and search volumes: no access to Search Console.", "Nobody can promise rankings or mentions by AI assistants."]
+}

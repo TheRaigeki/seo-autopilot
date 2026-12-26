@@ -35,6 +35,10 @@ Give it the path of the draft, the folder with the raw results, the project path
 6. **Everything about competitors and directories.** Open the linked source for each. A price comparison needs the same basis on both sides: one-off and running costs, what is included, limits, tax. A recommended place needs its current conditions for admission, cost, and which personal data becomes public, exceptions included. Every gap against competitors that the research or their own sites show must be in the list.
 7. **A sample of at least five** medium and low findings.
 
+### Before a PDF is handed over
+
+Give the reviewer the JSON file, `SEO-REPORT.md` and `pdf-report.md`. The facts were already checked, so it compares instead of researching: does every number, status and name match the report? Does a simplified sentence claim more than the report does, or drop a condition that changes its meaning? Are all measures there, with number and priority? Is anything in it that section 4 of `pdf-report.md` excludes? It opens a source only where the two disagree, and every link to a competitor.
+
 ### After the work, before publishing
 
 The scripts already check technology, speed and look. The reviewer reads what they cannot judge: every new or changed text and the structured data. Is each claim, price and number supported by the product, the user's answers or a linked source? Are facts about competitors on the linked page? Does anything from the "do not mention" list appear? Do all approved measures exist, and nothing visible beyond them?

@@ -15,7 +15,7 @@ Three things decide whether an assistant can name a site: its crawler gets in, t
 | ChatGPT | `OAI-SearchBot`, `ChatGPT-User` | Not settled: outside tests point to an own index plus several providers | Be indexed in Google **and** Bing instead of betting on one | Analytics: referrer or `utm_source` with `chatgpt.com` |
 | Perplexity | `PerplexityBot` | Own index | Let its bots through the firewall as well, with the published IP ranges | Ask the fixed questions, analytics referrer |
 | Claude | `Claude-SearchBot`, `Claude-User` | Own crawler for search quality; outside tests also point to Brave | Search the brand on `search.brave.com` too | Ask the fixed questions, analytics referrer |
-| Copilot, Bing answers | `Bingbot` | Bing | Bing Webmaster Tools, IndexNow for frequent changes. Local businesses: Bing Places | Bing Webmaster Tools, AI Performance: citations and the phrases behind them |
+| Copilot, Bing answers | `Bingbot` | Bing | Bing Webmaster Tools, IndexNow for frequent changes. Businesses that meet customers in person: Bing Places | Bing Webmaster Tools, AI Performance: citations and the phrases behind them |
 
 `GPTBot` and `ClaudeBot` are for training. Blocking them does not remove a site from ChatGPT search or Claude's search. Never tell the user it does.
 

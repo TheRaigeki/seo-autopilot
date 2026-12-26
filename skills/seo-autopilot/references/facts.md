@@ -26,6 +26,7 @@ Checked on 19 December 2026. If that is more than three months ago, open the sou
 | Bing AI Performance: citations and grounding queries * | `https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview` |
 | Cloudflare managed robots.txt, its markers and dashboard path * | `https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/` |
 | Usage preferences are an IETF draft (`Content-Usage`) * | `https://datatracker.ietf.org/doc/draft-ietf-aipref-attach/` |
+| Google Business Profile only with in-person customer contact; online-only businesses, artists, brands and virtual offices excluded * | `https://support.google.com/business/answer/13763036`, `https://support.google.com/business/answer/3038177` |
 | Anthropic honours a "no AI training" signal; rules naming `ClaudeBot` win * | `https://support.claude.com/en/articles/8896518` |
 
 \* Checked on 26 December 2026.

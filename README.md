@@ -68,7 +68,7 @@ Most SEO tools hand you a report. This skill for Claude Code and other coding ag
 
 **🧭 Guidance for your accounts**
 - Google Search Console and Bing Webmaster Tools, with the DNS record you need
-- Google Business Profile and other business profiles
+- Google Business Profile, only if you meet customers in person. Google does not allow it for online-only businesses such as SaaS
 - Directories that fit your business, with finished texts in the right length
 - Places, communities and articles for first mentions, without spam
 - Every step with exact clicks, values to paste and a check that it worked
@@ -107,6 +107,14 @@ Then open your website project and say:
 > Do the SEO for this site.
 
 **Want to see the state first?** `/seo-autopilot report` runs the same checks, changes nothing and writes `SEO-REPORT.md`: where you stand, plus a numbered list of measures. Decide later, for example "do 1 to 8 from the SEO report".
+
+**Need something to hand to a client?** `/seo-autopilot pdf-report` turns the same findings into a designed PDF in plain language, with your name, logo and colour. It also works for a site you only have the address of. The numbers stay honest: no invented total score, no promised rankings.
+
+<p align="center">
+  <a href="assets/sample-report.pdf"><img src="assets/sample-report.webp" alt="Four pages of the sample report: cover, summary, speed and quality, recommended measures" width="100%"></a>
+</p>
+
+**[See the whole sample report (PDF)](assets/sample-report.pdf)**. The bike workshop in it and all its figures are invented.
 
 Also works: "Get PageSpeed to 100", "Why am I not on Google?", "Set up Search Console", "Continue the SEO".
 
@@ -158,13 +166,14 @@ It never asks for passwords or keys in the chat.
 
 ### The tools inside
 
-5 scripts that also work without an agent, on a build folder or a live address:
+6 scripts that also work without an agent, most of them on a build folder or a live address:
 
 | Script | Purpose |
 |---|---|
 | `seo-check.mjs` | More than 60 checks, and a comparison with an earlier run. 1 file without dependencies, made for your build |
 | `pagespeed.mjs` | Lighthouse for many pages and devices, with a list of what still costs points |
 | `visual-diff.mjs` | Compares look, text, controls and errors before and after, including clicks |
+| `report-pdf.mjs` | Creates the PDF report from a JSON file, in a fixed layout |
 | `search-console.mjs` | Submits sitemaps, checks indexing, reads search queries. Optional, needs your own free Google access |
 | `indexnow.mjs` | Reports changed pages to Bing and others. Sends nothing without `--yes` |
 
@@ -189,11 +198,11 @@ Both are good, and far better known than this one. They solve a different proble
 | Search Console data | ✅ optional | ✅ optional, plus Analytics | Through other tools |
 | Backlink analysis | ❌ | ✅ | Through other tools |
 | Keyword volumes and map rankings | ❌ | ✅ with paid data services | Through other tools |
-| PDF reports | ❌ | ✅ | Not documented |
+| PDF reports | ✅ | ✅ | Not documented |
 
 <sub>As of 26 December 2026, from the published files of claude-seo 3.0.1, seo-audit 2.3.1, ai-seo 2.14.2 and schema 2.0.5. "Not documented" means not found there. Something wrong or outdated? Please open an issue.</sub>
 
-**Choose claude-seo** for backlink data, map rankings or client reports. **Choose marketingskills** for advice across all of marketing. **Choose SEO Autopilot** when you own a website and want this finished.
+**Choose claude-seo** for backlink data, map rankings or reports with paid data. **Choose marketingskills** for advice across all of marketing. **Choose SEO Autopilot** when you own a website and want this finished.
 
 ## What it cannot do
 
@@ -204,7 +213,7 @@ Both are good, and far better known than this one. They solve a different proble
 
 ## Questions
 
-**Can I get only a report?** Yes, with `/seo-autopilot report`. It has no overall score on purpose, because any weighting would be made up.
+**Can I get only a report?** Yes, with `/seo-autopilot report`, or as a PDF for clients with `/seo-autopilot pdf-report`. It has no overall score on purpose, because any weighting would be made up.
 
 **Does it change my site without asking?** Not before you approve the plan. Publishing, DNS changes and anything sent to third parties get their own question.
 

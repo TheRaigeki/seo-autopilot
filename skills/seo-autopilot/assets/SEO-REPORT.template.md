@@ -35,7 +35,7 @@ Two to four sentences for all of them together: do they get in, exceptions, what
 | Place | State | Evidence | Facts correct? |
 |---|---|---|---|
 
-Required rows: business profile, reviews, directories and lists.
+Required rows: business profile ("not applicable" if customers are never met in person), reviews, directories and lists.
 
 **Places that name competitors, but not this brand** (at least two competitors compared):
 

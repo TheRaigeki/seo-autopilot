@@ -218,6 +218,10 @@ Both are good, and far better known than this one. They solve a different proble
 
 ## Contribute
 
-Run `npm test` before a pull request. The tests use small demo sites and local stand-ins for Google and IndexNow. Bug reports with an example page are very welcome.
+Only the maintainer can open pull requests here, so that every change is checked and tested before it reaches your website.
+
+**Found a bug or have an idea?** Please [open an issue](https://github.com/TheRaigeki/seo-autopilot/issues). An example page and the output of the script help most.
+
+**Want your own version?** Fork it, the MIT license allows that. `npm test` runs the tests with small demo sites and local stand-ins for Google and IndexNow.
 
 [MIT](LICENSE)

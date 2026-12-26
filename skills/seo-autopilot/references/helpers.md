@@ -32,7 +32,8 @@ Give it the path of the draft, the folder with the raw results, the project path
 3. **Required parts:** do all required rows of `presence.md` exist, are at least two competitors compared, is every unchecked item named as such?
 4. **Labels:** nothing estimated may be called measured, and "not found" must not read like "does not exist".
 5. **Measures:** does each follow from its finding, and is the label DO, GO or GUIDE right? Would it break a rule of SKILL.md?
-6. **A sample of at least five** medium and low findings.
+6. **Everything about competitors and directories.** Open the linked source for each. A price comparison needs the same basis on both sides: one-off and running costs, what is included, limits, tax. A recommended place needs its current conditions for admission, cost, and which personal data becomes public, exceptions included. Every gap against competitors that the research or their own sites show must be in the list.
+7. **A sample of at least five** medium and low findings.
 
 ### After the work, before publishing
 

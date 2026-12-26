@@ -47,10 +47,15 @@ Values are filled in. Tick off what is done.
 | Place | Status | Date | Link |
 |---|---|---|---|
 
+## Presence outside the site
+
+| Date | Place | Found / not found / not checkable | Facts correct? | Competitors named there |
+|---|---|---|---|---|
+
 ## Measuring
 
 - **Next check on:** YYYY-MM-DD
-- **AI questions (keep unchanged):**
+- **AI questions (voluntary, keep unchanged):**
 
 | Date | Question | Assistant | Named? | Correct? | Sources cited |
 |---|---|---|---|---|---|

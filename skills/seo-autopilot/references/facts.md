@@ -22,5 +22,14 @@ Checked on 19 December 2026. If that is more than three months ago, open the sou
 | Lighthouse 13.9.1 categories: Performance, Accessibility, Best Practices, SEO, plus Agentic Browsing as a pass count | `https://github.com/GoogleChrome/lighthouse/releases` |
 | PageSpeed Insights API needs a key for reliable use | `https://developers.google.com/speed/docs/insights/v5/get-started` |
 | Indexing API only for job postings and livestreams | `https://developers.google.com/search/apis/indexing-api/v3/quickstart` |
+| Generative AI performance report in Search Console * | `https://developers.google.com/search/docs/fundamentals/ai-optimization-guide` |
+| Bing AI Performance: citations and grounding queries * | `https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview` |
+| Cloudflare managed robots.txt, its markers and dashboard path * | `https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/` |
+| Usage preferences are an IETF draft (`Content-Usage`) * | `https://datatracker.ietf.org/doc/draft-ietf-aipref-attach/` |
+| Anthropic honours a "no AI training" signal; rules naming `ClaudeBot` win * | `https://support.claude.com/en/articles/8896518` |
+
+\* Checked on 26 December 2026.
+
+Outside tests, not confirmed by the providers: which indexes ChatGPT and Claude search. Look them up again before relying on them.
 
 Not checked individually: directory names in `mentions.md`, the platform table in `hosting.md`, framework notes in `technical.md`, and the length targets for titles and descriptions. They come from general knowledge, so look them up when they matter.

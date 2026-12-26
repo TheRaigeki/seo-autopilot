@@ -4,7 +4,7 @@ On-page work alone rarely carries a new domain. Mentions from relevant, independ
 
 ## Find suitable places
 
-Do not work from a fixed list.
+Do not work from a fixed list. If the snapshot from `presence.md` exists, start with its places that name competitors but not this brand.
 
 1. Take site type, industry, country, language and audience from the intake.
 2. Search the main terms plus "comparison", "best", "directory", "association" and "magazine", in the target language.

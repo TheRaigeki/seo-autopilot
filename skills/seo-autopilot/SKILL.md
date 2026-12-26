@@ -1,6 +1,6 @@
 ---
 name: seo-autopilot
-description: "Does the SEO, GEO and PageSpeed work on a website end to end: reads the project, asks one short round of questions, fixes everything fixable in code and content, brings PageSpeed (Lighthouse) to 100, or as close as the site allows, without changing look or function, then walks the user step by step through what only they can do (Google Search Console, Bing, DNS, business profiles, directories). Use it when the user wants a site to be found on Google or cited by ChatGPT, Claude, Perplexity or AI Overviews and wants it done, not just reported: 'do the SEO', 'make my site findable', 'why am I not on Google', 'get PageSpeed to 100', 'my site is slow', 'prepare the launch for search', 'set up Search Console', 'continue the SEO', 'check my SEO results'. Works for SaaS, shops, local businesses, agencies, publishers and open source, with or without the code. For a report on one narrow topic only, a specialised SEO skill fits better."
+description: "Does the SEO, GEO and PageSpeed work on a website end to end: reads the project, asks one short round of questions, fixes everything fixable in code and content, brings PageSpeed (Lighthouse) to 100, or as close as the site allows, without changing look or function, then walks the user step by step through what only they can do (Google Search Console, Bing, DNS, business profiles, directories). Use it when the user wants a site to be found on Google or cited by ChatGPT, Claude, Perplexity or AI Overviews and wants it done, not just reported: 'do the SEO', 'make my site findable', 'why am I not on Google', 'get PageSpeed to 100', 'my site is slow', 'prepare the launch for search', 'set up Search Console', 'continue the SEO', 'check my SEO results'. '/seo-autopilot report' changes nothing and writes SEO-REPORT.md with numbered measures. Works for SaaS, shops, local businesses, agencies, publishers and open source, with or without the code. For one narrow topic only, a specialised SEO skill fits better."
 ---
 
 # SEO Autopilot
@@ -58,6 +58,31 @@ Copy this list into your task tracking and work through it.
 
 First look for an `SEO.md` in the project (root or `docs/`). If it exists, this is a continuation: read it, say in two sentences where things stand, and go to the first open item. Do not repeat the intake.
 
+If there is an `SEO-REPORT.md` but no `SEO.md`, and the user did not ask for a report again, they now want the work done. See "Starting from a report" below.
+
+### Helpers
+
+If you can start subagents, use exactly two kinds, described with their briefs in `references/helpers.md`: a research helper that runs beside the PageSpeed measurement in step 1, and a reviewer that checks the finished plan or report, and later the finished work, against the sources. Without subagents, do both yourself, one after the other. The review is never skipped.
+
+### Report mode
+
+For `/seo-autopilot report`, or when the user wants to see the state before deciding. Same checks as a full run, but it stops after the plan:
+
+1. Do step 1 completely. Leave the project as it is: no installs, no edits, no commits. If the build is missing or older than the source, use the live address and say so.
+2. Skip the questions of step 2. Write each one down with the assumption you used.
+3. Do step 3, but write the plan into `SEO-REPORT.md` from `assets/SEO-REPORT.template.md`, in the user's language, instead of asking for approval. Put it in the project root, never in a published folder. An existing report: keep its numbers and add what changed since.
+4. Have the draft reviewed (`references/helpers.md`), correct it, and note the result of the review in the file.
+5. Finish with a short message: state in two or three sentences, the three most important measures, the path of the file, and how to continue. If the repository is public, say that the report would be too once committed.
+
+That file is the only thing that changes. Nothing is submitted, published or sent.
+
+### Starting from a report
+
+1. Read it. Run the checker and one PageSpeed run again, and compare with its tables. If the site changed, correct the affected measures and say which. Do not repeat the research on competitors and mentions unless it is older than three months.
+2. Take its open questions from the file and ask them now, at most four, as in step 2. The user never has to copy anything out of the report. Mention the voluntary success measurement once, if it is still empty: the user can paste answers from the assistants, or skip it. Do not wait for it.
+3. The user picks measures ("all", "1 to 8", "without 5"). That is the approval of step 3 for exactly those. GO items still get their own question.
+4. Continue with step 4, set the status in the report as you go, and create `SEO.md` in step 6 as usual.
+
 ### 1. Read and measure
 
 Find out everything the project already answers, because each avoidable question costs trust.
@@ -65,7 +90,8 @@ Find out everything the project already answers, because each avoidable question
 - Framework, rendering mode, routes, languages, shared head or layout, metadata, sitemap, robots.txt, structured data, analytics, deployment files, instruction files (`CLAUDE.md`, `AGENTS.md`), git state.
 - What is offered, for whom, at what price, and the main action. Take it from the pages and the product code.
 - Where it is hosted: deployment files, then response headers, then `dig NS` for DNS and `dig A/CNAME` for the host.
-- Whether the brand already appears in search: one or two web searches.
+- Where the brand stands outside its site, and which places name competitors but not this brand: `references/presence.md`.
+- What the AI assistants need and whether they get in: `references/ai-platforms.md`.
 - What the existing images really show. Open them: placeholders, outdated logos and text baked into pictures are invisible in the code.
 
 Run the checker for a baseline. It needs only Node.js 18+. `<skill>` is the folder of this file.
@@ -78,7 +104,7 @@ node <skill>/scripts/seo-check.mjs http://localhost:3000 --origin https://exampl
 
 Save this result with `--json` to a temporary file. Later runs take it with `--baseline <file>` and show what was solved, what is new, and which titles, canonicals or `noindex` changed by accident.
 
-Then measure PageSpeed for one page of every type. Nothing else may run next to it:
+Start the research helper now, so it works during the next part. Then measure PageSpeed for one page of every type. Nothing heavy may run next to it; the helper's web searches are fine:
 
 ```bash
 node <skill>/scripts/pagespeed.mjs <build-folder | url> --pages /,/pricing/ --runs 1
@@ -120,11 +146,15 @@ Read `references/site-types.md` for the site type. Then show one compact plan:
 
 - **Definition sentence**: what it is, for whom, where, at what price. It is reused on the home page, about page, in structured data and in profiles, so get it confirmed.
 - **Findings** by severity: critical (prevents indexing), high, medium, low. One line each: evidence, fix, label DO, GO or GUIDE.
+- **Visibility in AI assistants**: two to four sentences on all of them together. What has to be done goes into the findings, not into a list per platform.
+- **Presence**: what was found, and the places that name competitors but not this brand.
 - **New pages**: every page worth having, without a fixed limit, in order of value. Go through all types in `references/content.md`: competitors, industries, use cases, features, tools, templates. Each needs its own search intent and its own content (see "How many pages" there). Name the intent and what ranks there today. Search each main term first. If lists rank, plan a list; if tools rank, an article will not work.
 - **PageSpeed now**, per page and device, and the fixes that would be visible (contrast, tap targets), each with old and new value and what it gains.
 - **Claims to correct**, with the reason.
 - **Assumptions** from step 2.
 - **Left out on purpose**, with a short reason (see "Usually not worth it").
+
+Have the plan reviewed before you show it (`references/helpers.md`).
 
 Ask for one approval of the whole plan. After that, work through all DO items without asking again. Stop only if a fact is missing that you would otherwise have to invent, or if something turns out riskier than the plan said.
 
@@ -162,6 +192,8 @@ Build, run the checker again with `--baseline`, then PageSpeed with `--runs 5`. 
 - Read the new copy once as a skeptical customer. Is every claim true, and does the first paragraph answer the question?
 - Compare every number in text and structured data with its source.
 - Open the preview image. Does it still match brand and headline?
+
+Then let the reviewer read new texts, claims and structured data (`references/helpers.md`), and fix what it proves wrong.
 
 ### 6. Publish
 

@@ -73,6 +73,16 @@ function digest(lhr) {
   return { scores, problems: problems.sort((a, b) => b.points - a.points), metrics, server: Math.round(lhr.audits['server-response-time']?.numericValue ?? 0), agents, na, error: lhr.runtimeError?.message };
 }
 
+// The page Chrome ended up on, if it is not the one asked for. http, www and a trailing slash are still the same page.
+function otherPage(asked, lhr) {
+  const final = lhr.finalDisplayedUrl || lhr.finalUrl;
+  if (!final) return null;
+  const a = new URL(asked), b = new URL(final);
+  const key = (u) => u.host.replace(/^www\./, '') + u.pathname.replace(/\/$/, '');
+  if (key(a) === key(b)) return null;
+  return a.host === b.host ? b.pathname : b.href;
+}
+
 async function measureLocal(jobs, runs, onReport) {
   const { load } = ensureTools();
   const chromePath = await findChrome(load);
@@ -134,6 +144,8 @@ async function main() {
       const perf = (r) => r.categories.performance?.score ?? 0;
       const mid = good.find((r) => perf(r) === median(good.map(perf)));
       const result = { ...job, runs: good.length, spread: good.map((r) => Math.round(perf(r) * 100)).sort((a, b) => a - b), ...digest(mid) };
+      const landed = otherPage(job.url, mid);
+      if (landed) result.landedOn = landed;
       if (field) result.field = Object.fromEntries(Object.entries(field.metrics).map(([k, v]) => [k, `${v.percentile} ${v.category}`]));
       results.push(result);
       if (opts.out) await writeFile(join(opts.out, `${slug(job.path)}.${job.device}.json`), JSON.stringify(mid));
@@ -145,18 +157,25 @@ async function main() {
   process.exitCode = below.length ? 1 : 0;
   if (opts.json) { console.log(JSON.stringify({ target: goal, source: opts.psi ? 'PageSpeed Insights' : 'local Lighthouse', results }, null, 2)); return; }
 
-  const width = Math.max(4, ...results.map((r) => r.path.length));
+  const label = (r) => (r.landedOn ? `${r.path} → ${r.landedOn}` : r.path);
+  const width = Math.max(4, ...results.map((r) => label(r).length));
+  const moved = new Map(results.filter((r) => r.landedOn).map((r) => [label(r), r]));
+  if (moved.size) {
+    console.log('\nWARNING: ANOTHER PAGE WAS MEASURED');
+    for (const [name, r] of moved) console.log(`  - ${name}: the values belong to ${r.landedOn}, not to ${r.path}`);
+    console.log('  A redirect sent the browser there. If it depends on the browser language, set it and measure again,\n  on Linux for example: LANGUAGE=de LANG=de_CH.UTF-8 node pagespeed.mjs …  The redirect itself is a finding too.');
+  }
   console.log(`\n${opts.psi ? 'PageSpeed Insights' : 'Local Lighthouse'}, median of ${runs}, target ${goal}\n`);
   console.log(`${'Page'.padEnd(width)}  Device   Perf  A11y  Best  SEO   Agents  LCP      TBT      CLS    Runs`);
   for (const r of results) {
-    if (r.error) { console.log(`${r.path.padEnd(width)}  ${r.device.padEnd(7)}  failed: ${r.error}`); continue; }
+    if (r.error) { console.log(`${label(r).padEnd(width)}  ${r.device.padEnd(7)}  failed: ${r.error}`); continue; }
     const cell = (id) => String(r.scores[id] ?? 'n/a').padEnd(6);
-    console.log(`${r.path.padEnd(width)}  ${r.device.padEnd(7)}  ${CATEGORIES.map(cell).join('')}${(r.agents ? `${r.agents.passed}/${r.agents.total}` : 'n/a').padEnd(8)}${r.metrics.LCP.padEnd(9)}${r.metrics.TBT.padEnd(9)}${r.metrics.CLS.padEnd(7)}${r.spread.join(' ')}`);
+    console.log(`${label(r).padEnd(width)}  ${r.device.padEnd(7)}  ${CATEGORIES.map(cell).join('')}${(r.agents ? `${r.agents.passed}/${r.agents.total}` : 'n/a').padEnd(8)}${r.metrics.LCP.padEnd(9)}${r.metrics.TBT.padEnd(9)}${r.metrics.CLS.padEnd(7)}${r.spread.join(' ')}`);
   }
   const merged = new Map();
   for (const r of results) for (const p of r.problems || []) {
     const entry = merged.get(`${p.category}/${p.id}`) || { ...p, on: [], where: new Set() };
-    entry.on.push(`${r.path} ${r.device}`);
+    entry.on.push(`${label(r)} ${r.device}`);
     entry.points = Math.max(entry.points, p.points);
     p.where.forEach((w) => entry.where.add(w));
     merged.set(`${p.category}/${p.id}`, entry);

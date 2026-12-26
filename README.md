@@ -61,7 +61,10 @@ Most SEO tools hand you a report. This skill for Claude Code and other coding ag
 - Sets access for AI crawlers, with search and training decided separately
 - Makes sure your content is readable without JavaScript
 - Phrases facts so that they can be quoted on their own
-- Gives you test questions to see every month whether assistants mention you
+- Covers what Google's AI answers, Gemini, ChatGPT, Perplexity, Claude and Copilot each need, and gives you one list for all of them
+- Finds out where your brand is mentioned today, and which places name your competitors but not you
+- Notices when Cloudflare shuts out AI crawlers without you knowing
+- Gives you 3 optional test questions to see over time whether assistants mention you
 
 **🧭 Guidance for your accounts**
 - Google Search Console and Bing Webmaster Tools, with the DNS record you need
@@ -102,6 +105,8 @@ cp -r seo-autopilot/skills/seo-autopilot ~/.claude/skills/
 Then open your website project and say:
 
 > Do the SEO for this site.
+
+**Want to see the state first?** `/seo-autopilot report` runs the same checks, changes nothing and writes `SEO-REPORT.md`: where you stand, plus a numbered list of measures. Decide later, for example "do 1 to 8 from the SEO report".
 
 Also works: "Get PageSpeed to 100", "Why am I not on Google?", "Set up Search Console", "Continue the SEO".
 
@@ -148,6 +153,8 @@ Left before, right after. The visible differences: slightly darker grey text for
 | **8. Measure** | Results after 2 to 4 weeks | share access or exports |
 
 It never asks for passwords or keys in the chat.
+
+**Two helpers, where the agent supports subagents:** one researches your brand and competitors while PageSpeed is being measured. The other checks the result against the sources before you see it, and may only confirm, correct or remove.
 
 ### The tools inside
 
@@ -197,6 +204,8 @@ Both are good, and far better known than this one. They solve a different proble
 
 ## Questions
 
+**Can I get only a report?** Yes, with `/seo-autopilot report`. It has no overall score on purpose, because any weighting would be made up.
+
 **Does it change my site without asking?** Not before you approve the plan. Publishing, DNS changes and anything sent to third parties get their own question.
 
 **Does it work without the source code?** Yes. With a website builder you get finished texts and settings to paste. How far PageSpeed can rise then depends on the builder.
@@ -209,6 +218,10 @@ Both are good, and far better known than this one. They solve a different proble
 
 ## Contribute
 
-Run `npm test` before a pull request. The tests use small demo sites and local stand-ins for Google and IndexNow. Bug reports with an example page are very welcome.
+Only the maintainer can open pull requests here, so that every change is checked and tested before it reaches your website.
+
+**Found a bug or have an idea?** Please [open an issue](https://github.com/TheRaigeki/seo-autopilot/issues). An example page and the output of the script help most.
+
+**Want your own version?** Fork it, the MIT license allows that. `npm test` runs the tests with small demo sites and local stand-ins for Google and IndexNow.
 
 [MIT](LICENSE)

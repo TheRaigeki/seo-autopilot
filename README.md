@@ -154,7 +154,7 @@ Left before, right after. The visible differences: slightly darker grey text for
 
 It never asks for passwords or keys in the chat.
 
-**Two helpers, where the agent supports subagents:** one researches your brand and competitors while PageSpeed is being measured. The other checks the result against the sources before you see it, and may only confirm, correct or remove.
+**Two helpers, where the agent supports subagents:** one researches your brand and competitors while PageSpeed is being measured. The other checks the plan or report against the sources before you see it, and the finished texts before anything is published. It may only confirm, correct or remove. Without subagents, the agent does both jobs itself, one after the other.
 
 ### The tools inside
 
@@ -162,7 +162,7 @@ It never asks for passwords or keys in the chat.
 
 | Script | Purpose |
 |---|---|
-| `seo-check.mjs` | More than 50 checks, and a comparison with an earlier run. 1 file without dependencies, made for your build |
+| `seo-check.mjs` | More than 60 checks, and a comparison with an earlier run. 1 file without dependencies, made for your build |
 | `pagespeed.mjs` | Lighthouse for many pages and devices, with a list of what still costs points |
 | `visual-diff.mjs` | Compares look, text, controls and errors before and after, including clicks |
 | `search-console.mjs` | Submits sitemaps, checks indexing, reads search queries. Optional, needs your own free Google access |
@@ -181,7 +181,7 @@ Both are good, and far better known than this one. They solve a different proble
 | | **SEO Autopilot** | [claude-seo](https://github.com/AgriciDaniel/claude-seo) | [marketingskills](https://github.com/coreyhaines31/marketingskills) (`seo-audit`, `ai-seo`, `schema`) |
 |---|---|---|---|
 | Built for | Getting the work done | Deep audits with an action plan | Expert advice and diagnosis |
-| Size | 1 skill | 29 skills, 20 agents | 3 SEO skills in a large marketing collection |
+| Size | 1 skill | 30 skills, 20 agents | 3 SEO skills in a large marketing collection |
 | One guided run, from questions to live site | ✅ | Separate commands | Separate skills |
 | PageSpeed | Measures, fixes, repeats, aiming for 100 | Measures and recommends | Measures and recommends |
 | Before and after comparison of the look | ✅ | Not documented | Not documented |
@@ -191,7 +191,7 @@ Both are good, and far better known than this one. They solve a different proble
 | Keyword volumes and map rankings | ❌ | ✅ with paid data services | Through other tools |
 | PDF reports | ❌ | ✅ | Not documented |
 
-<sub>As of 19 December 2026, from the published files of claude-seo 2.6.3, seo-audit 2.3.1, ai-seo 2.14.2 and schema 2.0.5. "Not documented" means not found there. Something wrong or outdated? Please open an issue.</sub>
+<sub>As of 26 December 2026, from the published files of claude-seo 3.0.1, seo-audit 2.3.1, ai-seo 2.14.2 and schema 2.0.5. "Not documented" means not found there. Something wrong or outdated? Please open an issue.</sub>
 
 **Choose claude-seo** for backlink data, map rankings or client reports. **Choose marketingskills** for advice across all of marketing. **Choose SEO Autopilot** when you own a website and want this finished.
 

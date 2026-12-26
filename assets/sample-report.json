@@ -1,0 +1,123 @@
+{
+  "lang": "en",
+  "title": "SEO and AI visibility report (sample)",
+  "site": "harbourlane-cycles.example",
+  "date": "26 December 2026",
+  "client": "Harbour Lane Cycles (invented)",
+  "from": { "name": "Your Agency", "color": "#1f4e79", "contact": ["hello@your-agency.example", "your-agency.example"] },
+  "summary": [
+    "**This is a sample.** The bike workshop, its website and all figures are invented. They show what a report looks like.",
+    "The website of Harbour Lane Cycles is well written and honest about prices. People who search for a bike repair in town still rarely get to see it, for three reasons. **First**, the booking page is hidden from search engines by mistake. **Second**, the pages load slowly on phones. **Third**, there is one page for all repairs, although customers search for each of them separately.",
+    "The first two can be solved with corrections. The third is building work that pays off over months."
+  ],
+  "top": [
+    { "title": "Make the booking page visible (measure 1)", "why": "It is the page that brings orders, and today it cannot appear in search at all." },
+    { "title": "Correct the opening hours on Google (measure 2)", "why": "Customers who trust the profile stand in front of a closed door on Mondays." },
+    { "title": "Speed up the pages on phones (measure 3)", "why": "The main picture takes 5.8 seconds to appear on a phone, and 1.2 seconds on a computer." }
+  ],
+  "strengths": [
+    "All texts can be read without JavaScript, by search engines and AI assistants alike.",
+    "Prices for 14 repairs are published. Many customers search for exactly that.",
+    "Every address of the site leads to one secure version.",
+    "The crawlers of Google, Bing, ChatGPT, Claude and Perplexity are allowed in."
+  ],
+  "pagespeed": {
+    "rows": [
+      { "page": "Home", "device": "mobile", "scores": [58, 88, 96, 92] },
+      { "page": "Home", "device": "desktop", "scores": [91, 88, 96, 92] },
+      { "page": "Repairs", "device": "mobile", "scores": [71, 88, 100, 92] },
+      { "page": "Repairs", "device": "desktop", "scores": [96, 88, 100, 92] },
+      { "page": "Bike in the shop", "device": "mobile", "scores": [64, 84, 96, 85] },
+      { "page": "Bike in the shop", "device": "desktop", "scores": [93, 84, 96, 85] }
+    ],
+    "note": "On phones, one picture explains most of the gap: it is 4,000 pixels wide and shown at 390 (measure 3). Light grey text on white costs points in Accessibility (measure 7)."
+  },
+  "sections": [
+    {
+      "title": "Found by search engines",
+      "text": ["34 public pages were checked: 1 error and 19 warnings."],
+      "points": [
+        "**Booking page:** it carries the note `noindex`, which tells search engines to leave it out. It probably stayed from the time the page was being built.",
+        "**Titles:** 9 bikes share the title \"Bike | Harbour Lane\". Search engines cannot tell them apart.",
+        "**Old addresses:** 6 links on the site lead to pages that were moved. Visitors arrive, but with a detour.",
+        "**Search index:** whether the pages are included at Google and Bing cannot be seen without access to the accounts."
+      ]
+    },
+    {
+      "title": "Content and claims",
+      "text": ["The texts are clear and sound like the people in the workshop. Two statements contradict each other."],
+      "table": {
+        "head": ["Topic", "Home page", "Elsewhere on the site"],
+        "rows": [
+          ["Repair time", "\"Ready in 24 hours\"", "Repairs page: 2 to 4 working days"],
+          ["Closed on", "Monday", "Contact page: Sunday and Monday"]
+        ]
+      },
+      "after": ["Search engines and assistants repeat what they find. Two answers to one question mean that a customer may get the wrong one."]
+    },
+    {
+      "title": "Visibility in AI assistants",
+      "text": [
+        "ChatGPT, Claude, Perplexity and Google's AI answers can only name a workshop whose site they may read and which they know enough about. The first is given: all of them get the full content.",
+        "The second is thin. Outside its own site, the workshop is described in two places, one of them with old opening hours. Whether assistants name it today was not measured."
+      ]
+    },
+    {
+      "title": "The brand outside its site",
+      "text": ["Compared with two similar workshops in the region on 26 December 2026. \"Not found\" means: not found by our search."],
+      "table": {
+        "head": ["Place", "Harbour Lane Cycles", "Comparable workshops"],
+        "rows": [
+          ["Google Business Profile", "Found, old opening hours", "Both present"],
+          ["Reviews", "11 on Google, 3 answered", "Both have more and answer them"],
+          ["Regional cycling club", "Not found", "One is listed as a partner"],
+          ["Bike brand's list of dealers", "Not found, although the brand is sold", "Both listed"],
+          ["Local newspaper", "One article from 2024", "Not found"]
+        ]
+      }
+    },
+    {
+      "title": "Suggested new pages",
+      "text": ["Each page answers one question of its own. Search volumes were not measured, so the order follows the expected benefit."],
+      "table": {
+        "head": ["Page", "What people search for", "What it contains"],
+        "rows": [
+          ["Bike service: what it includes and costs", "\"bike service cost\"", "Three service levels, prices, duration, photos from the workshop"],
+          ["Repairing e-bikes", "\"e-bike repair near me\"", "Which motors are repaired, what the maker has to do"],
+          ["Repair or replace?", "\"is my bike worth repairing\"", "Honest limits with examples from the workshop"]
+        ]
+      }
+    }
+  ],
+  "measures": [
+    { "no": 1, "priority": "critical", "title": "Make the booking page visible", "finding": "The booking page tells search engines to leave it out.", "action": "Remove the note, add the page to the sitemap and request indexing.", "benefit": "The page can appear in search at all.", "effort": "Under 1 hour", "who": "Agency" },
+    { "no": 2, "priority": "high", "title": "Correct the opening hours on Google", "finding": "The profile says open on Monday. The workshop is closed.", "action": "Correct the hours, then compare name, address and phone with the website.", "benefit": "No customers in front of a closed door.", "effort": "30 minutes", "who": "You, with our instructions" },
+    { "no": 3, "priority": "high", "title": "Speed up the pages on phones", "finding": "The main picture is ten times wider than it is shown and takes 5.8 seconds to appear.", "action": "Deliver pictures in the right size and a modern format. The look stays the same.", "benefit": "Visitors on the move see the page sooner.", "effort": "Half a day", "who": "Agency" },
+    { "no": 4, "priority": "high", "title": "Settle repair time and closing days", "finding": "Two pages give different answers for each.", "action": "Decide what is true, then use the same wording everywhere.", "benefit": "Customers and assistants get one correct answer.", "effort": "1 hour", "who": "You decide, agency edits" },
+    { "no": 5, "priority": "high", "title": "Set up Search Console and Bing", "finding": "Nobody can see today which pages are found and for which searches.", "action": "Confirm the domain with both services and submit the sitemap.", "benefit": "Later decisions rest on real data.", "effort": "1 hour", "who": "You, with our instructions" },
+    { "no": 6, "priority": "medium", "title": "Build three new pages", "finding": "One page covers all repairs, so it answers no single question well.", "action": "Write the suggested pages one after the other, with photos from the workshop.", "benefit": "The site can appear for more questions.", "effort": "1 day per page", "who": "Agency, approval by you" },
+    { "no": 7, "priority": "medium", "title": "Make grey text easier to read", "finding": "Light grey on white has a contrast of 2.8 to 1. The guideline asks for 4.5 to 1.", "action": "Use a slightly darker grey.", "benefit": "Readable in sunlight and with weak eyesight.", "effort": "1 hour", "who": "Agency" },
+    { "no": 8, "priority": "medium", "title": "Give every bike its own title", "finding": "9 bikes share one title.", "action": "Name brand, model and town in each title.", "benefit": "Each bike can be found by its name.", "effort": "2 hours", "who": "Agency" },
+    { "no": 9, "priority": "medium", "title": "Get listed where others are", "finding": "The bike brand's list of dealers and the cycling club do not name the workshop.", "action": "Ask the brand for an entry and the club about a partnership. We prepare the texts.", "benefit": "Independent sources that customers and assistants trust.", "effort": "2 hours", "who": "You, texts by agency" },
+    { "no": 10, "priority": "low", "title": "Link moved pages directly", "finding": "6 links take a detour.", "action": "Point them to the new addresses.", "benefit": "One step less for visitors.", "effort": "Under 1 hour", "who": "Agency" },
+    { "no": 11, "priority": "low", "title": "Answer the reviews", "finding": "8 of 11 reviews have no answer.", "action": "Reply briefly and personally. Never buy or reward reviews.", "benefit": "Shows that somebody is listening.", "effort": "1 hour", "who": "You" }
+  ],
+  "roadmap": [
+    { "title": "1. Remove obstacles", "when": "Week 1", "items": ["Booking page, opening hours, contradictions (1, 2, 4)", "Search Console and Bing (5)"] },
+    { "title": "2. Improve what exists", "when": "Weeks 2 and 3", "items": ["Speed on phones, contrast, titles (3, 7, 8)", "Links and reviews (10, 11)"] },
+    { "title": "3. Build", "when": "From week 4", "items": ["New pages, one at a time (6)", "Dealer list and cycling club (9)"] },
+    { "title": "4. Review", "when": "2 to 4 weeks after publishing", "items": ["What is indexed, what people search for, what to improve next"] }
+  ],
+  "next": ["Choose the measures. The numbers are enough.", "Tell us which repair time and closing days are correct.", "Name the person who approves texts."],
+  "method": [
+    "Automated check of 34 public pages on 26 December 2026.",
+    "Google Lighthouse on 3 pages, phone and computer, median of 3 runs.",
+    "Web search for the brand and two comparable workshops.",
+    "The findings were compared with their sources a second time before this report was written."
+  ],
+  "limits": [
+    "Rankings, search volumes and visitor numbers: no access to the accounts.",
+    "What ChatGPT, Perplexity and other assistants answer today was not measured.",
+    "Nobody can promise rankings or mentions by AI assistants."
+  ]
+}

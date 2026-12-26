@@ -16,7 +16,7 @@ Optional: title, client, from { name, logo, color, contact [text] }, top [{ titl
   sections [{ title, text [text], points [text], table { head, rows }, after [text] }], measuresNote,
   roadmap [{ title, when, items [text] }], next [text], method [text], limits [text], labels {}
 A measure may also have benefit, effort and who. priority: critical, high, medium or low.
-from.logo is a file next to the JSON (svg, png, jpg, webp). Text may use **bold** and [links](https://…).
+from.logo is a file next to the JSON (svg, png, jpg, webp). Text may use **bold**, \`code\` and [links](https://…).
 Labels exist in English and German. For other languages, translate them in "labels".`;
 
 const LABELS = {
@@ -39,7 +39,7 @@ const PRIORITIES = { critical: '#b3261e', high: '#b45309', medium: '#1d5fa8', lo
 const IMAGES = { '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp' };
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-const text = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2">$1</a>');
+const text = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2">$1</a>');
 const paragraphs = (list) => (list || []).map((p) => `<p>${text(p)}</p>`).join('');
 const bullets = (list, cls = '') => (list?.length ? `<ul class="${cls}">${list.map((i) => `<li>${text(i)}</li>`).join('')}</ul>` : '');
 
@@ -140,7 +140,7 @@ p { margin: 0 0 3mm; orphans: 3; widows: 3; } a { color: inherit; } ul, ol { mar
 .cover h1 { font-size: 34pt; font-weight: 650; letter-spacing: -.02em; margin: auto 0 5mm; } .cover .site { font-size: 17pt; margin: 0 0 auto; }
 .cover dl { display: flex; gap: 14mm; margin: 0; padding-top: 6mm; border-top: .3mm solid currentColor; } .cover dt { font-size: 8.5pt; } .cover dd { margin: 1mm 0 0; font-weight: 600; }
 nav { break-after: page; } nav ol { list-style: none; padding: 0; counter-reset: n; } nav li { counter-increment: n; border-bottom: .2mm solid #dfe3e7; margin: 0; } nav a { display: block; padding: 3mm 0; text-decoration: none; font-size: 11.5pt; } nav a::before { content: counter(n); display: inline-block; width: 10mm; color: #5b6470; }
-.chapter { margin-bottom: 14mm; } .fresh { break-before: page; } .note { color: #4a535e; font-size: 9pt; }
+.chapter { margin-bottom: 14mm; } .fresh { break-before: page; } .whole { break-inside: avoid; } code { font-family: "Liberation Mono", Menlo, Consolas, monospace; font-size: .92em; } .note { color: #4a535e; font-size: 9pt; }
 .counts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin: 0 0 6mm; break-inside: avoid; } .counts div { border: .3mm solid #dfe3e7; border-radius: 2mm; padding: 4mm; } .counts b { display: block; font-size: 21pt; line-height: 1.1; color: var(--c); } .counts span { font-size: 9pt; }
 .top li::marker { font-weight: 700; color: ${ink}; } .top p { margin: .5mm 0 2mm; } .good { list-style: none; padding: 0; } .good li { padding-left: 6mm; position: relative; } .good li::before { content: "✓"; position: absolute; left: 0; color: #18794e; font-weight: 700; }
 .speed { display: grid; grid-template-columns: 1.5fr repeat(4, 1fr); align-items: center; gap: 3mm; padding: 2.4mm 0; border-bottom: .2mm solid #dfe3e7; break-inside: avoid; } .speed strong, .speed > div:first-child span { display: block; } .speed > div:first-child span { color: #4a535e; font-size: 9pt; }
@@ -155,7 +155,7 @@ table { width: 100%; border-collapse: collapse; margin: 3mm 0 5mm; font-size: 9p
 <section class="cover"><div class="sender">${logo ? `<span><img src="${logo}" alt="${esc(d.from?.name)}"></span>` : esc(d.from?.name)}</div><h1>${esc(title)}</h1><p class="site">${esc(d.site)}</p>
 <dl>${[[t.for, d.client], [t.by, d.from?.name], [t.date, d.date]].filter(([, v]) => v).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></section>
 <nav><h2>${esc(t.contents)}</h2><ol>${chapters.map((c) => `<li><a href="#${c.id}">${text(c.title)}</a></li>`).join('')}</ol></nav>
-${chapters.map((c) => `<section class="chapter${[t.pagespeed, t.measures, t.roadmap].includes(c.title) ? ' fresh' : ''}" id="${c.id}"><h2>${text(c.title)}</h2>${c.body}</section>`).join('\n')}
+${chapters.map((c) => `<section class="chapter${[t.pagespeed, t.measures].includes(c.title) ? ' fresh' : [t.method, t.limits].includes(c.title) ? ' whole' : ''}" id="${c.id}"><h2>${text(c.title)}</h2>${c.body}</section>`).join('\n')}
 </body></html>`;
 }
 

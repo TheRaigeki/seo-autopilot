@@ -110,6 +110,12 @@ Then open your website project and say:
 
 **Need something to hand to a client?** `/seo-autopilot pdf-report` turns the same findings into a designed PDF in plain language, with your name, logo and colour. It also works for a site you only have the address of. The numbers stay honest: no invented total score, no promised rankings.
 
+<p align="center">
+  <a href="assets/sample-report.pdf"><img src="assets/sample-report.webp" alt="Four pages of the sample report: cover, summary, speed and quality, recommended measures" width="100%"></a>
+</p>
+
+**[See the whole sample report (PDF)](assets/sample-report.pdf)**. The bike workshop in it and all its figures are invented.
+
 Also works: "Get PageSpeed to 100", "Why am I not on Google?", "Set up Search Console", "Continue the SEO".
 
 **You need** Node.js 22.19 or newer, plus Chrome or Chromium for the PageSpeed part. Lighthouse is downloaded on first use into your cache folder, never into your project.

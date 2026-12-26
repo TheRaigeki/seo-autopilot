@@ -21,7 +21,7 @@ test('real browser', async (t) => {
   await t.test('PDF report: all measures, client data and no script from the content', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'report-'));
     const data = JSON.parse(await readFile(example, 'utf8'));
-    data.measures[0].title = '<script>document.title="x"</script> & **bold**';
+    data.measures[0].title = '<script>document.title="x"</script> & **bold** `code`';
     await writeFile(join(dir, 'report.json'), JSON.stringify(data));
     const { code, err } = await run('report-pdf', [join(dir, 'report.json'), '--out', join(dir, 'new', 'report.pdf'), '--html', join(dir, 'report.html')]);
     assert.equal(code, 0, err);
@@ -29,7 +29,7 @@ test('real browser', async (t) => {
     assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
     const html = await readFile(join(dir, 'report.html'), 'utf8');
     assert.doesNotMatch(html, /<script/);
-    assert.match(html, /&#60;script&#62;.*<strong>bold<\/strong>/);
+    assert.match(html, /&#60;script&#62;.*<strong>bold<\/strong> <code>code<\/code>/);
     assert.equal(html.match(/<article class="measure"/g).length, data.measures.length);
   });
 

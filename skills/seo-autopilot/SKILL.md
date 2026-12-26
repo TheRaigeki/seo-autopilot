@@ -1,6 +1,6 @@
 ---
 name: seo-autopilot
-description: "Does the SEO, GEO and PageSpeed work on a website end to end: reads the project, asks one short round of questions, fixes everything fixable in code and content, brings PageSpeed (Lighthouse) to 100, or as close as the site allows, without changing look or function, then walks the user step by step through what only they can do (Google Search Console, Bing, DNS, business profiles, directories). Use it when the user wants a site to be found on Google or cited by ChatGPT, Claude, Perplexity or AI Overviews and wants it done, not just reported: 'do the SEO', 'make my site findable', 'why am I not on Google', 'get PageSpeed to 100', 'my site is slow', 'prepare the launch for search', 'set up Search Console', 'continue the SEO', 'check my SEO results'. '/seo-autopilot report' changes nothing and writes SEO-REPORT.md with numbered measures. Works for SaaS, shops, local businesses, agencies, publishers and open source, with or without the code. For one narrow topic only, a specialised SEO skill fits better."
+description: "Does the SEO, GEO and PageSpeed work on a website end to end: reads the project, asks one short round of questions, fixes everything fixable in code and content, brings PageSpeed (Lighthouse) to 100, or as close as the site allows, without changing look or function, then walks the user step by step through what only they can do (Google Search Console, Bing, DNS, business profiles, directories). Use it when the user wants a site to be found on Google or cited by ChatGPT, Claude, Perplexity or AI Overviews and wants it done, not just reported: 'do the SEO', 'make my site findable', 'why am I not on Google', 'get PageSpeed to 100', 'my site is slow', 'prepare the launch for search', 'set up Search Console', 'continue the SEO', 'check SEO results'. '/seo-autopilot report' only writes SEO-REPORT.md with numbered measures, 'pdf-report' a client PDF. Works for SaaS, shops, local businesses, agencies, publishers and open source, with or without the code. For one narrow topic only, a specialised SEO skill fits better."
 ---
 
 # SEO Autopilot
@@ -76,6 +76,10 @@ For `/seo-autopilot report`, or when the user wants to see the state before deci
 
 That file is the only thing that changes. Nothing is submitted, published or sent.
 
+### PDF report
+
+For `/seo-autopilot pdf-report`, or when the user wants a report to hand to a client or prospect, also for a site without code access. Read `references/pdf-report.md`: it builds on the finished, reviewed report, rewrites it for the reader and creates the PDF with `scripts/report-pdf.mjs`. Like report mode, it changes nothing on the site and sends nothing.
+
 ### Starting from a report
 
 1. Read it. Run the checker and one PageSpeed run again, and compare with its tables. If the site changed, correct the affected measures and say which. Do not repeat the research on competitors and mentions unless it is older than three months.
@@ -130,6 +134,7 @@ Swap one in when it applies:
 | Situation | Question |
 |---|---|
 | Local business | Address or service area, opening hours, existing Google Business Profile? |
+| Business whose customer contact is unclear (agency, consultant, trade) | Do you meet customers in person, at your place or theirs? Decides whether a business profile is allowed |
 | Shop | Product feed and Merchant Center? What happens to sold-out products? |
 | Relaunch or domain change | Where is the list of old URLs, and which ones had traffic? |
 | App, customer area or staging exists | Which parts must stay out of search? |

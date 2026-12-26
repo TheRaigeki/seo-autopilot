@@ -23,7 +23,7 @@ Examples from general knowledge. Check relevance and current conditions.
 | SaaS, app | Review platforms (G2, Capterra), AlternativeTo, national software comparisons, marketplaces of integrated products | Own blog, LinkedIn, Medium, trade media | Product Hunt, fitting subreddits, partners |
 | Developer tool, open source | GitHub, package registries, curated "awesome" lists | DEV Community, Hashnode, own engineering blog | Hacker News, Stack Overflow, Discord communities |
 | Agency, freelancer, B2B service | Clutch, national agency directories, partner directories of the tools used, associations | LinkedIn, trade journals, guest articles | Client references, talks, podcasts, chambers of commerce |
-| Local business | Business profiles, local directories, booking portals, Tripadvisor for hospitality | Local newspaper, town or district website, OpenStreetMap | Clubs, sponsoring, suppliers, neighbouring businesses |
+| Local business | Business profiles (if customers are met in person), local directories, booking portals, Tripadvisor for hospitality | Local newspaper, town or district website, OpenStreetMap | Clubs, sponsoring, suppliers, neighbouring businesses |
 | Online shop | Merchant Center, price comparison sites, marketplaces, manufacturer dealer lists | Buying guides, Pinterest, YouTube | Testers, niche forums, creators |
 | Health, law, finance | Professional registers and chambers, recognised specialist directories | Specialist media with named, qualified authors | Associations, universities |
 | Design, photography, crafts | Behance, Dribbble, Houzz, industry portals | Pinterest, Instagram, project features in magazines | Clients, architects, competitions |

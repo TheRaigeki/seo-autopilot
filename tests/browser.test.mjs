@@ -68,3 +68,16 @@ test('PageSpeed Insights: reads scores and real-user data, explains a used-up qu
   assert.equal(blocked.code, 2);
   assert.match(blocked.err, /429: Quota exceeded/);
 });
+
+test('PageSpeed says so when a redirect led to another page', async () => {
+  const score = { score: 1, auditRefs: [] };
+  const categories = { performance: score, accessibility: score, 'best-practices': score, seo: score };
+  const measure = async (finalDisplayedUrl) => {
+    const api = await serve(() => ({ body: { lighthouseResult: { finalDisplayedUrl, categories, audits: {} } } }));
+    try { return (await run('pagespeed', ['https://acme.test/', '--psi', '--runs', '1', '--devices', 'mobile'], { PSI_API: api.base })).out; } finally { api.close(); }
+  };
+  const moved = await measure('https://acme.test/en/');
+  assert.match(moved, /ANOTHER PAGE WAS MEASURED/);
+  assert.match(moved, /\/ → \/en\/ +mobile/);
+  assert.doesNotMatch(await measure('https://www.acme.test/#top'), /ANOTHER PAGE/);
+});

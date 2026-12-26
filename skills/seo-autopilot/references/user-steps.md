@@ -51,7 +51,8 @@ Other products draw on Bing's index, Microsoft Copilot among them.
 1. Open `https://www.bing.com/webmasters` and sign in.
 2. Import the site from Google Search Console (the quickest way once A is done), or add it and verify through DNS, meta tag or file. If the user picks the meta tag, you add it to every page and keep it there.
 3. Submit the sitemap.
-4. Inspect important URLs. New pages may show warnings for days or weeks. First rule out technical causes: status code, `noindex`, robots.txt, firewall.
+4. Open **AI Performance**. It shows how often Copilot and Bing's AI answers cite the site, which pages, and the phrases behind them. Empty at the start is normal.
+5. Inspect important URLs. New pages may show warnings for days or weeks. First rule out technical causes: status code, `noindex`, robots.txt, firewall.
 
 ## C. Business profiles
 

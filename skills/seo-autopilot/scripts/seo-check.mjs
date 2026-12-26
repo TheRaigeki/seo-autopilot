@@ -70,6 +70,8 @@ const RULES = {
   'robots-blocks-all': ['error', 'robots.txt blocks the home page for search crawlers'],
   'robots-noindex': ['error', 'noindex page is blocked in robots.txt, so crawlers never see the noindex'],
   'robots-assets': ['error', 'robots.txt blocks a stylesheet or script needed for rendering'],
+  'robots-cloudflare': ['warn', 'Cloudflare adds its own block to robots.txt that shuts out AI crawlers (fine only if this was a decision)'],
+  'ai-signal': ['warn', 'robots.txt asks AI systems not to use the site for search or answers'],
   'sitemap-missing': ['error', 'No sitemap found'],
   'sitemap-foreign': ['error', 'Sitemap lists URLs of another host'],
   'sitemap-bad-url': ['error', 'Sitemap lists a missing, redirected, noindex or non-canonical URL'],
@@ -102,7 +104,9 @@ const BOTS = [
 
 const BROWSER_UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36 seo-check';
 const DEV_URL = /^(https?:)?\/\/(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\]|(www\.)?example\.(com|org|net)|(www\.)?your-?(domain|site)\.[a-z]+)([:/]|$)/i;
-const PLACEHOLDER = /lorem ipsum|\b(TODO|FIXME|TBD)\b|\[(your|page|company|brand|site|product) [^\]]{1,40}\]|\{\{[^}]{1,60}\}\}|\[object Object\]|\byour-?(domain|company)\.com\b/i;
+const PLACEHOLDER = /lorem ipsum|\b(TODO|FIXME|TBD)\b|\[(your|page|company|brand|site|product) [^\]]{1,40}\]|\{\{[^}]{1,60}\}\}|\[object Object\]|\byour-?(domain|company)\.com\b/gi;
+// Unfilled form fields in square brackets, as templates for legal pages leave them. "[email protected]" is Cloudflare's e-mail protection.
+const EMPTY_FIELD = /\[\s*(?:(?:platzhalter|placeholder|einfügen|insert)(?![\wäöüß])|(?:firma|firmenname|firmensitz|rechtsform|inhaber(?:in)?|stra(?:ss|ß)e|adresse|anschrift|plz|telefon(?:nummer)?|e-?mail(?:-?adresse)?(?!\s+protected)|uid(?:-nummer)?|ust-?id(?:nr)?|mwst-?nummer|handelsregister|company name|legal name|street|postal code|zip code|phone(?: number)?|vat(?: number| id)?)(?=[\s\]/,.:]))[^\]]{0,80}\]?/gi;
 
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '–', mdash: '—', rsquo: '’', euro: '€' };
 const decode = (s) => s.replace(/&(#x[\da-f]+|#\d+|[a-z]+);/gi, (m, e) => {
@@ -181,6 +185,7 @@ const metaOf = (doc, key) => doc.metas.find((m) => (m.name || m.property || '').
 function parseRobots(txt) {
   const groups = [];
   const sitemaps = [];
+  const signals = [];
   let current = null, lastWasAgent = false;
   for (const line of txt.split(/\r?\n/)) {
     const m = /^\s*([a-z-]+)\s*:\s*(.*?)\s*(#.*)?$/i.exec(line);
@@ -194,9 +199,16 @@ function parseRobots(txt) {
       continue;
     }
     lastWasAgent = false;
+    if (key === 'content-signal' || key === 'content-usage') signals.push({ agents: current?.agents ?? ['*'], name: m[1], value });
     if (current && (key === 'allow' || key === 'disallow') && value) current.rules.push({ allow: key === 'allow', path: value });
   }
-  return { groups, sitemaps };
+  return { groups, sitemaps, signals };
+}
+
+// The part Cloudflare puts in front of the site's own file. It exists only in the live answer.
+function cloudflareBlock(txt) {
+  const m = /#\s*BEGIN Cloudflare Managed content([\s\S]*?)(?:#\s*END Cloudflare Managed content|$)/i.exec(txt);
+  return m && { managed: parseRobots(m[1]), own: parseRobots(txt.replace(m[0], '')) };
 }
 
 function isAllowed(robots, bot, path) {
@@ -465,8 +477,9 @@ async function check(target, opts = {}) {
     if (skipAt > 0) add('heading-skip', path, `h${doc.headings[skipAt - 1].level} → h${doc.headings[skipAt].level} "${doc.headings[skipAt].text.slice(0, 40)}"`);
     const words = doc.text.split(' ').length;
     if (words < 60 && !page.noindex) add('thin-html', path, `${words} words`);
-    const leftover = PLACEHOLDER.exec(`${doc.title} ${metaOf(doc, 'description') || ''} ${doc.text}`);
-    if (leftover) add('placeholder', path, `"${leftover[0]}"`);
+    const prose = `${doc.title} ${metaOf(doc, 'description') || ''} ${doc.text}`;
+    const leftover = [...prose.matchAll(PLACEHOLDER), ...prose.matchAll(EMPTY_FIELD)].map((m) => `"${m[0]}"`);
+    if (leftover.length) add('placeholder', path, `${leftover.length}× ${[...new Set(leftover)].slice(0, 3).join(', ')}`);
 
     const noAlt = doc.images.filter((i) => i.alt === undefined);
     if (noAlt.length) add('img-alt', path, `${noAlt.length}× e.g. ${noAlt[0].src || '(no src)'}`.slice(0, 120));
@@ -597,6 +610,16 @@ async function check(target, opts = {}) {
     const assets = new Set([...pages.values()].flatMap((p) => p.doc.assets.map((a) => toInternal(a, p.path)?.path)).filter(Boolean));
     const blocked = [...assets].filter((a) => !isAllowed(robots, 'Googlebot', a));
     if (blocked.length) add('robots-assets', '/robots.txt', blocked.slice(0, 3).join(', '));
+    const cloudflare = cloudflareBlock(robotsRes.body);
+    const shutOut = cloudflare ? BOTS.filter(([name]) => !isAllowed(cloudflare.managed, name, '/')) : [];
+    if (shutOut.length) {
+      const surprise = shutOut.filter(([name]) => isAllowed(cloudflare.own, name, '/')).length;
+      add('robots-cloudflare', '/robots.txt', `${shutOut.map(([name, purpose]) => `${name} (${purpose})`).join(', ')}${surprise ? "; the site's own rules allow them" : ''}`);
+    }
+    for (const signal of robots.signals) {
+      const refused = signal.value.split(/[,;]/).map((x) => x.trim()).filter((x) => /^(search|ai-input)\s*=\s*(no?|\?0)$/i.test(x));
+      if (refused.length) add('ai-signal', '/robots.txt', `${signal.name}: ${refused.join(', ')} (for ${signal.agents.join(', ')})`);
+    }
   }
 
   const inSitemap = new Set();
@@ -671,7 +694,7 @@ async function check(target, opts = {}) {
   return {
     target, origin,
     pages: [...pages.values()].map((p) => ({ path: p.path, noindex: p.noindex, title: p.doc.title, description: metaOf(p.doc, 'description') ?? null, canonical: p.canonicals[0]?.href ?? null, h1: p.doc.headings.find((h) => h.level === 1)?.text ?? null, types: p.types, inbound: inbound.get(p.path) || 0 })),
-    findings, bots, unchecked,
+    findings, bots, signals: robots.signals, unchecked,
   };
 }
 
@@ -693,7 +716,7 @@ function compare(old, now) {
 }
 
 function print(report) {
-  const { pages, findings, bots, unchecked } = report;
+  const { pages, findings, bots, signals, unchecked } = report;
   console.log(`SEO check: ${report.target}  (origin ${report.origin})`);
   console.log(`${pages.length} pages, ${pages.filter((p) => p.noindex).length} noindex`);
   for (const [level, label] of [['error', 'ERRORS'], ['warn', 'WARNINGS'], ['info', 'NOTES']]) {
@@ -709,6 +732,7 @@ function print(report) {
   }
   console.log('\nCRAWLERS (robots.txt' + (bots.some((b) => b.probe) ? ', answer to user agent' : '') + ')');
   for (const b of bots) console.log(`  ${b.name.padEnd(17)} ${b.purpose.padEnd(11)} ${b.robots}${b.probe ? `  ${b.probe}` : ''}`);
+  for (const s of signals) console.log(`  ${s.name} for ${s.agents.join(', ')}: ${s.value}`);
   console.log('\nNOT CHECKED');
   for (const u of unchecked) console.log(`  - ${u}`);
   if (report.baseline) {

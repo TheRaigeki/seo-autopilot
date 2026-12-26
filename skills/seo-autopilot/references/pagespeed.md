@@ -21,6 +21,7 @@ Contents: [Loop](#the-loop) · [Rules](#rules) · [Fixes](#what-usually-helps) �
    ```
 
    The first use installs Lighthouse into the user's cache folder, not into the project. Chrome or Chromium has to be installed.
+   "Another page was measured" means a redirect, often by browser language. Those values say nothing about the page you asked for: measure it again as the warning describes.
 4. **Fix the largest item first.** The list under "what still costs points" names the audit, the element and the possible gain. The full reports in `--out` hold the details.
 5. **Guard.** Build, capture again, compare. Then use the changed functions with real clicks, and run the project's tests if it has any.
 

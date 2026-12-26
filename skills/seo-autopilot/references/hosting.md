@@ -39,6 +39,7 @@ Check the provider's current documentation before changing files or giving click
 - **Self-hosted container platforms:** the port must match the one the web server listens on, build variables must be marked as available during the build, and redirects set by the proxy are often temporary (302) by default. The fix is usually a setting or label on the proxy, not in the app.
 - **nginx:** headers from an outer block are dropped in any block that sets its own `add_header`. Test headers on the error page and on static files too.
 - **CDN:** "flexible" SSL together with an HTTPS redirect at the origin causes a loop.
+- **Cloudflare:** may add its own block to robots.txt and stop AI crawlers at the edge. See `technical.md`, robots.txt.
 - **Single-page fallback** (`try_files … /index.html`, catch-all rewrite) turns every unknown path into a soft 404.
 
 Changes in the repository are DO. Changes on a server, in a dashboard or in DNS are GO or GUIDE: name the exact setting, the old and new value, and how to undo it.

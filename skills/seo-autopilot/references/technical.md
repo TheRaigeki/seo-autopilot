@@ -80,6 +80,8 @@ Disallow: /
 
 - A crawler follows only the most specific group that names it. Rules under `*` no longer apply to a bot with its own group, so repeat them there.
 - Never block files needed for rendering.
+- **Cloudflare can change the file on the way out.** Its managed robots.txt puts a block in front of the site's own rules that shuts out training crawlers, and with other settings search and agent crawlers too. It is visible only in the live answer, not in the project, so owners often do not know. The checker reports it as `robots-cloudflare`. Ask whether it was a decision. If not, GUIDE: Cloudflare dashboard, **Security Settings**, filter **Bot traffic**, **AI Crawler and Agent access policies**, set the policy to allow. The same page can also block crawlers at the network edge, so check the live answer again afterwards.
+- **Usage preferences** (`Content-Signal`, or `Content-Usage` in the IETF draft) state whether content may be used for search, AI answers or training. They do not make a site easier to find, so do not add them for visibility. Read existing ones: `ai-input=no` or `search=no` works against being cited, and the checker warns about it. If the user wants no training, the crawler rules above are the established way. The standard is still a draft with changing names.
 - A correct robots.txt does not help if a CDN or firewall answers with 403 or a challenge. The checker's live run gives a first hint; the CDN's bot settings give the answer.
 
 ## Keeping pages out of search
